@@ -159,9 +159,8 @@ STATEMENT_FRAGMENTS = [
     "The reader’s movement becomes a condition of visibility.",
     "Haiku opens a small interval in language, where an image exceeds the words that hold it.",
     "Haiga gives that interval a surface",
-    "I call",
     "Winter Road",
-    "a digital haiga space.",
+    "is a Digital Haiga Space.",
 ]
 if src is not None:
     for frag in STATEMENT_FRAGMENTS:

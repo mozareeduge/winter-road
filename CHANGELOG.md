@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 2026-12-24
+
+Bilingual English/Persian edition and final English statement revision (explicit owner authorization).
+
+- Revised the final sentence of the English statement to: <em>Winter Road</em> is a Digital Haiga Space.
+- Added a quiet `English | فارسی` language switch for the nine haiku and the statement, with Persian stored alongside English in `POEMS` and a separate Persian statement element. English remains the default and is unchanged.
+- Embedded a subsetted Parastoo WOFF2 font as a data URI so Persian shaping works offline with no external dependency.
+- Updated `STATEMENT_FRAGMENTS` in `tests/verify_release.py` and recomputed `tests/fixtures/body.sha256`.
+
 ## 1.0.1 — 2026-07-18
 
 Metadata and archive-alignment release.
