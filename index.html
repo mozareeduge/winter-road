@@ -498,6 +498,12 @@
       letter-spacing: 0;
     }
 
+    .signature[lang="fa"] span, .guide[lang="fa"], .statement-return[lang="fa"] {
+      font-family: "Parastoo", sans-serif;
+      letter-spacing: 0;
+      font-size: 14px;
+    }
+
     .haiku[lang="fa"] {
       font-size: 21px;
       line-height: 1.75;
@@ -979,12 +985,17 @@
         return button;
       }
 
+      function updateGuideText() {
+        const mobile = state.mode === 'mobile';
+        guide.textContent = state.lang === 'fa'
+          ? (mobile ? 'انگشتت را بکش · برای نگه داشتن ضربه بزن' : 'آهسته حرکت کن · برای نگه داشتن کلیک کن')
+          : (mobile ? 'touch and move · tap to keep' : 'move slowly · click to keep');
+      }
+
       function buildSites() {
         state.mode = mode();
         state.viewport = visualViewportMetrics();
-        guide.textContent = state.mode === 'mobile'
-          ? 'touch and move · tap to keep'
-          : 'move slowly · click to keep';
+        updateGuideText();
         entry.classList.toggle('is-guide-learned', state.guideLearned);
 
         sitesEl.replaceChildren();
@@ -1705,6 +1716,21 @@
         if (state.lang === next) return;
         state.lang = next;
         document.body.dataset.lang = next;
+        const fa = next === 'fa';
+        updateGuideText();
+        document.querySelector('.root-inscription').textContent = fa ? 'جاده‌ی زمستانی' : 'winter road';
+        document.querySelector('.signature span').textContent = fa ? 'اثر Mozare' : 'by mozare';
+        document.querySelector('.signature-word').textContent = fa ? 'بیانیه' : 'statement';
+        statementReturn.textContent = fa ? 'بازگشت' : 'return';
+        statementReturn.setAttribute('aria-label', fa ? 'بستن بیانیه و بازگشت به جاده‌ی زمستانی' : 'Close the statement and return to Winter Road');
+        field.setAttribute('aria-label', fa ? 'جاده‌ی زمستانی، فضای هایگایی از Mozare' : 'winter road, a haiga space by mozare');
+        sitesEl.setAttribute('aria-label', fa ? 'هایکوهای پنهان' : 'hidden haiku');
+        document.getElementById('hint').textContent = fa ? 'برای نگه داشتن هایکو کلید ورود یا فاصله و برای بستن آن کلید گریز را بزن.' : 'Press Enter or Space to keep this haiku visible. Press Escape to dismiss it.';
+        document.querySelectorAll('.root-inscription, .guide, .signature, .statement-return, #hint, #live').forEach(el => {
+          el.lang = next;
+          el.dir = fa ? 'rtl' : 'ltr';
+        });
+        document.querySelectorAll('.language-switch').forEach(el => el.setAttribute('aria-label', fa ? 'زبان' : 'Language'));
         document.querySelectorAll('.lang-btn').forEach(btn => {
           btn.setAttribute('aria-pressed', String(btn.dataset.lang === next));
         });
